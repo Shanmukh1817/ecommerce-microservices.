@@ -1,0 +1,18 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: eureka-server
+
+eureka:
+  client:
+    # This server should NOT register with itself or fetch a registry
+    # from another Eureka instance - it IS the registry.
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    # Disable self-preservation for local dev so stale/dead instances
+    # get evicted quickly instead of lingering (useful when you stop
+    # and restart services often while testing).
+    enable-self-preservation: false

@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # discovery.locator lets the gateway auto-create routes based on
+      # whatever service names are registered in Eureka, instead of us
+      # hand-writing every route. We still define explicit routes below
+      # for clarity and to show predicates/filters, which is what
+      # interviewers usually ask about.
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: product-service
+          # lb:// means "load balance across Eureka instances of this
+          # service name" rather than a fixed host:port.
+          uri: lb://product-service
+          predicates:
+            # Any request starting with /api/products goes to product-service
+            - Path=/api/products/**
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
